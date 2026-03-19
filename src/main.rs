@@ -4,7 +4,7 @@ mod models;
 
 use crate::auth::{create_jwt, hash_password, verify_password};
 use crate::db::{init_db, create_user, get_user_by_username};
-use crate::models::{LoginRequest, RegisterRequest, AuthResponse, User};
+use crate::models::{LoginRequest, RegisterRequest, AuthResponse};
 use axum::{
     extract::State,
     http::StatusCode,

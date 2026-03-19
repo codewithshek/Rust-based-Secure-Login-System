@@ -1,7 +1,8 @@
 use argon2::{
-    password_hash::{rand_core::OsRng, PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
+    password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
     Argon2,
 };
+use rand::thread_rng;
 use jsonwebtoken::{decode, encode, DecodingKey, EncodingKey, Header, Validation};
 use std::time::{SystemTime, UNIX_EPOCH};
 use crate::models::Claims;
@@ -9,7 +10,7 @@ use crate::models::Claims;
 pub const JWT_SECRET: &[u8] = b"supersafesecretkey";
 
 pub fn hash_password(password: &str) -> String {
-    let salt = SaltString::generate(&mut OsRng);
+    let salt = SaltString::generate(&mut thread_rng());
     let argon2 = Argon2::default();
     argon2
         .hash_password(password.as_bytes(), &salt)
