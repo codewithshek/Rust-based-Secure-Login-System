@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login | Rust Auth</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container" id="app">
+        <!-- Auth Section -->
+        <div id="auth-section" class="card fade-in">
+            <h1 id="form-title">Welcome Back</h1>
+            <p id="form-subtitle">Please enter your details to continue.</p>
+
+            <form id="auth-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="e.g. gary_antigravity" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" id="submit-btn" class="btn-primary">Sign In</button>
+            </form>
+
+            <div class="toggle-mode">
+                <span id="toggle-text">Don't have an account?</span>
+                <a href="#" id="toggle-link">Sign Up</a>
+            </div>
+            <div id="message" class="message"></div>
+        </div>
+
+        <!-- Dashboard Section (Hidden by default) -->
+        <div id="dashboard-section" class="card fade-in hidden">
+            <h1>Secure Dashboard</h1>
+            <p>Welcome, <span id="display-name" class="highlight">User</span>!</p>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <span class="stat-label">System Status</span>
+                    <span class="stat-value text-success">Secure</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Last Login</span>
+                    <span class="stat-value">Just now</span>
+                </div>
+            </div>
+            <button id="logout-btn" class="btn-secondary">Logout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
